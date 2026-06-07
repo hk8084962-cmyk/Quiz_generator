@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🤖 AI Quiz Generator | Any Topic · MCQs & True/False</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app-container" id="appRoot"></div>
+
+<script>
+    // ---------- ADVANCED AI QUIZ GENERATOR - DYNAMIC TOPIC BASED QUESTIONS ----------
+    // Yeh ab har topic ke liye unique, context-aware questions generate karega
+    
+    class IntelligentQuizGenerator {
+        constructor(topic) {
+            this.topic = topic.toLowerCase().trim();
+            this.questions = [];
+        }
+
+        // Extract keywords from topic
+        getKeywords() {
+            let words = this.topic.split(/\s+/);
+            return words.filter(w => w.length > 2);
+        }
+
+        // Generate dynamic questions based on topic
+        generate() {
+            const keywords = this.getKeywords();
+            const mainTopic = this.topic.charAt(0).toUpperCase() + this.topic.slice(1);
+            
+            // Question 1: Definition/Core concept (MCQ)
+            this.questions.push(this.generateDefinitionQuestion(mainTopic, keywords));
+            
+            // Question 2: Historical/Origin (MCQ)
+            this.questions.push(this.generateHistoryQuestion(mainTopic, keywords));
+            
+            // Question 3: True/False - Common misconception
+            this.questions.push(this.generateTrueFalseQuestion(mainTopic));
+            
+            // Question 4: Application/Usage (MCQ)
+            this.questions.push(this.generateApplicationQuestion(mainTopic, keywords));
+            
+            // Question 5: Future/Trend (MCQ)
+            this.questions.push(this.generateFutureQuestion(mainTopic, keywords));
+            
+            return this.questions;
+        }
+
+        generateDefinitionQuestion(topic, keywords) {
+            const topicLower = topic.toLowerCase();
+            let correctDef = "";
+            let options = [];
+            
+            // Dynamic definition generation based on topic type
+            if (topicLower.includes("ai") || topicLower.includes("artificial intelligence")) {
+                correctDef = "The simulation of human intelligence in machines programmed to think and learn";
+                options = [
+                    correctDef,
+                    "A type of computer virus that spreads automatically",
+                    "The study of plant genetics in controlled environments",
+                    "A programming language for web development only"
+                ];
+            } else if (topicLower.includes("python") || topicLower.includes("programming")) {
+                correctDef = `A high-level, interpreted programming language known for its readability and versatility`;
+                options = [
+                    correctDef,
+                    "A species of large constricting snake found in tropics",
+                    "A database management system for enterprises",
+                    "A frontend framework for building user interfaces"
+                ];
+            } else if (topicLower.includes("space") || topicLower.includes("astronomy")) {
+                correctDef = `The scientific study of celestial objects, space, and the physical universe as a whole`;
+                options = [
+                    correctDef,
+                    "The art of predicting future using star positions",
+                    "Study of ocean currents and marine life",
+                    "The exploration of deep cave systems on Earth"
+                ];
+            } else if (topicLower.includes("history")) {
+                correctDef = `The systematic study and documentation of past events and their impact on human civilization`;
+                options = [
+                    correctDef,
+                    "The prediction of future events through statistical analysis",
+                    "A collection of fictional stories about ancient times",
+                    "The study of geological rock formations"
+                ];
+            } else if (topicLower.includes("medical") || topicLower.includes("health")) {
+                correctDef = `The science and practice of diagnosing, treating, and preventing diseases`;
+                options = [
+                    correctDef,
+                    "The study of ancient medical manuscripts only",
+                    "A business practice for hospital management",
+                    "The art of traditional herbal remedies"
+                ];
+            } else {
+                correctDef = `${topic} refers to the comprehensive study and practice of ${topicLower} principles and applications in modern contexts`;
+                options = [
+                    correctDef,
+                    `A random unrelated concept about ${topicLower} with no real meaning`,
+                    `An outdated methodology that ignores ${topicLower} advancements`,
+                    `The purely theoretical aspect without practical implementation`
+                ];
+            }
+            
+            return {
+                type: "mcq",
+                text: `What is the most accurate definition of "${topic}"?`,
+                options: options,
+                correct: 0,
+                correctAnswerText: options[0],
+                explanation: `${topic} is fundamentally about ${correctDef.toLowerCase()}`
+            };
+        }
+
+        generateHistoryQuestion(topic, keywords) {
+            const topicLower = topic.toLowerCase();
+            let options = [];
+            let correctIndex = 0;
+            
+            if (topicLower.includes("ai") || topicLower.includes("artificial intelligence")) {
+                options = [
+                    "1956 Dartmouth Conference",
+                    "1980s Personal Computer Revolution",
+                    "2000s Internet Boom",
+                    "2012 Deep Learning Breakthrough"
+                ];
+                correctIndex = 0;
+            } else if (topicLower.includes("python")) {
+                options = [
+                    "1991 by Guido van Rossum",
+                    "1985 by Bjarne Stroustrup",
+                    "1995 by James Gosling",
+                    "2001 by Anders Hejlsberg"
+                ];
+                correctIndex = 0;
+            } else if (topicLower.includes("space") || topicLower.includes("moon")) {
+                options = [
+                    "1969 Apollo 11 Mission",
+                    "1957 Sputnik Launch",
+                    "1975 Apollo-Soyuz Project",
+                    "1961 First Human in Space"
+                ];
+                correctIndex = 0;
+            } else if (topicLower.includes("internet")) {
+                options = [
+                    "1983 ARPANET adoption of TCP/IP",
+                    "1991 World Wide Web Launch",
+                    "1995 Commercial Internet Growth",
+                    "2004 Web 2.0 Emergence"
+                ];
+                correctIndex = 0;
+            } else {
+                options = [
+                    `The early development phase of ${topic} in the mid-20th century`,
+                    `The industrial revolution period before ${topic} existed`,
+                    `The digital transformation era unrelated to ${topic}`,
+                    `The prehistoric origins of ${topic} concepts`
+                ];
+                correctIndex = 0;
+            }
+            
+            return {
+                type: "mcq",
+                text: `Which of the following is considered a major milestone in the history of ${topic}?`,
+                options: options,
+                correct: correctIndex,
+                correctAnswerText: options[correctIndex],
+                explanation: `This event marked a significant turning point in ${topic}'s development.`
+            };
+        }
+
+        generateTrueFalseQuestion(topic) {
+            const topicLower = topic.toLowerCase();
+            let statement = "";
+            let isTrue = true;
+            
+            const trueTemplates = [
+                `${topic} plays a crucial role in modern technological advancement`,
+                `${topic} has significant applications across multiple industries`,
+                `Understanding ${topic} requires both theoretical and practical knowledge`,
+                `${topic} continues to evolve with new research and discoveries`
+            ];
+            
+            const falseTemplates = [
+                `${topic} is only relevant to a single specific field or discipline`,
+                `${topic} has remained completely unchanged for the past 50 years`,
+                `There is no practical application of ${topic} in the real world`,
+                `${topic} can be fully mastered in just one week of study`
+            ];
+            
+            // Dynamic true/false based on topic
+            if (topicLower.includes("obsolete") || topicLower.includes("outdated")) {
+                isTrue = false;
+                statement = falseTemplates[Math.floor(Math.random() * falseTemplates.length)];
+            } else {
+                isTrue = true;
+                statement = trueTemplates[Math.floor(Math.random() * trueTemplates.length)];
+            }
+            
+            return {
+                type: "truefalse",
+                text: `True or False: ${statement}`,
+                options: ["True", "False"],
+                correct: isTrue ? 0 : 1,
+                correctAnswerText: isTrue ? "True" : "False",
+                explanation: isTrue ? `This statement accurately reflects the importance of ${topic}.` : `This is a common misconception about ${topic}.`
+            };
+        }
+
+        generateApplicationQuestion(topic, keywords) {
+            const topicLower = topic.toLowerCase();
+            let options = [];
+            
+            if (topicLower.includes("ai") || topicLower.includes("machine learning")) {
+                options = [
+                    "Healthcare diagnostics and personalized medicine",
+                    "Weather prediction using traditional calendars",
+                    "Manual data entry with pen and paper",
+                    "Typewriter-based document preparation"
+                ];
+            } else if (topicLower.includes("python")) {
+                options = [
+                    "Web development, data science, and automation scripts",
+                    "Only for creating mobile games",
+                    "Exclusively for operating system kernels",
+                    "Purely for graphic design software"
+                ];
+            } else if (topicLower.includes("space")) {
+                options = [
+                    "Satellite communications and GPS navigation",
+                    "Underground tunnel excavation",
+                    "Deep sea coral reef mapping",
+                    "Agricultural crop rotation planning"
+                ];
+            } else if (topicLower.includes("medical")) {
+                options = [
+                    "Disease diagnosis, treatment planning, and patient care",
+                    "Automotive engine manufacturing",
+                    "Sky scraper construction management",
+                    "Fashion design and textile production"
+                ];
+            } else {
+                options = [
+                    `Practical implementation of ${topic} in solving real-world challenges`,
+                    `Theoretical concepts without any practical use`,
+                    `Ancient practices unrelated to modern ${topic}`,
+                    `Speculative applications not yet proven`
+                ];
+            }
+            
+            return {
+                type: "mcq",
+                text: `What is a major real-world application of ${topic}?`,
+                options: options,
+                correct: 0,
+                correctAnswerText: options[0],
+                explanation: `${topic} has transformed this field through innovative applications.`
+            };
+        }
+
+        generateFutureQuestion(topic, keywords) {
+            const topicLower = topic.toLowerCase();
+            let options = [];
+            
+            const futureTrends = [
+                `Integration with emerging technologies like AI and IoT`,
+                `Complete replacement by manual processes`,
+                `Stagnation without any further development`,
+                `Return to traditional methods from 100 years ago`
+            ];
+            
+            if (topicLower.includes("ai")) {
+                options = [
+                    "Autonomous systems and human-AI collaboration",
+                    "Decreased automation in all sectors",
+                    "Removal of AI from everyday life",
+                    "Return to manual computing only"
+                ];
+            } else if (topicLower.includes("renewable")) {
+                options = [
+                    "Widespread adoption and improved efficiency",
+                    "Complete reliance on fossil fuels",
+                    "Abandonment of green energy projects",
+                    "Reduced investment in sustainable tech"
+                ];
+            } else {
+                options = [
+                    `Enhanced ${topic} capabilities through technological innovation`,
+                    `Declining relevance in the next decade`,
+                    `Replacement by completely unrelated fields`,
+                    `Stagnation with no new developments`
+                ];
+            }
+            
+            return {
+                type: "mcq",
+                text: `What is a likely future trend in ${topic}?`,
+                options: options,
+                correct: 0,
+                correctAnswerText: options[0],
+                explanation: `Research indicates that ${topic} will continue evolving with emerging technologies.`
+            };
+        }
+    }
+
+    // ---------- APP STATE ----------
+    let currentQuiz = [];
+    let userAnswers = [];
+    let answerSubmitted = [];
+    let currentIndex = 0;
+    let quizActive = false;
+    let quizTopic = "";
+    let quizCompletedFlag = false;
+    let selectedTempAnswer = null;
+    let rootEl = null;
+
+    function renderSetupScreen() {
+        rootEl.innerHTML = `
+            <div class="glass-card topic-setup">
+                <div class="brand-icon">🎯✨</div>
+                <h1>AI Quiz Generator</h1>
+                <div class="sub">Enter ANY topic — Get UNIQUE, intelligent MCQs & True/False questions</div>
+                <div class="input-group">
+                    <input type="text" id="topicInput" class="topic-input" placeholder="e.g., Artificial Intelligence, Python, Space Exploration, Medical Science" autocomplete="off">
+                    <button id="generateQuizBtn" class="generate-btn">🚀 Generate Smart Quiz</button>
+                </div>
+                <div id="loaderMsg" style="min-height: 60px;"></div>
+                <div style="margin-top: 1rem; font-size: 0.8rem; background: #ffaa88; padding: 0.5rem; border-radius: 1rem;">
+                    💡 AI generates 5 UNIQUE mcqs per topic.
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('generateQuizBtn')?.addEventListener('click', () => {
+            const topic = document.getElementById('topicInput')?.value.trim();
+            if (!topic) {
+                showLoaderMsg("⚠️ Please enter a topic first!", "#ffaa88");
+                return;
+            }
+            generateQuizForTopic(topic);
+        });
+    }
+
+    function showLoaderMsg(msg, color) {
+        const loaderDiv = document.getElementById('loaderMsg');
+        if (loaderDiv) {
+            loaderDiv.innerHTML = `<div class="loader">${msg}</div>`;
+            loaderDiv.style.color = color;
+            setTimeout(() => { if (loaderDiv && !quizActive) loaderDiv.innerHTML = ""; }, 2000);
+        }
+    }
+
+    function generateQuizForTopic(topic) {
+        const loaderDiv = document.getElementById('loaderMsg');
+        if (loaderDiv) loaderDiv.innerHTML = `<div class="loader">🤖 Generating unique questions on "${topic}"... Analyzing topic context...</div>`;
+        
+        setTimeout(() => {
+            try {
+                const generator = new IntelligentQuizGenerator(topic);
+                const generatedQuestions = generator.generate();
+                
+                if (!generatedQuestions.length) throw new Error("Generation failed");
+                
+                currentQuiz = generatedQuestions;
+                quizTopic = topic;
+                userAnswers = new Array(currentQuiz.length).fill(null);
+                answerSubmitted = new Array(currentQuiz.length).fill(false);
+                currentIndex = 0;
+                quizActive = true;
+                quizCompletedFlag = false;
+                selectedTempAnswer = null;
+                
+                renderQuizInterface();
+            } catch (err) {
+                if (loaderDiv) loaderDiv.innerHTML = `<div class="loader">⚠️ Error generating quiz. Try different topic.</div>`;
+                console.error(err);
+            }
+        }, 500);
+    }
+
+    function computeScore() {
+        if (!currentQuiz.length) return 0;
+        let correct = 0;
+        for (let i = 0; i < currentQuiz.length; i++) {
+            if (userAnswers[i] && userAnswers[i] === currentQuiz[i].correctAnswerText) correct++;
+        }
+        return correct;
+    }
+
+    function renderQuizInterface() {
+        if (!quizActive || quizCompletedFlag || !currentQuiz.length) return;
+        
+        const question = currentQuiz[currentIndex];
+        const isAnswered = answerSubmitted[currentIndex];
+        const storedAnswer = userAnswers[currentIndex];
+        const selectedDisplay = isAnswered ? storedAnswer : selectedTempAnswer;
+        
+        let optionsHtml = "";
+        const prefixes = question.type === "truefalse" ? ["✓ True", "✗ False"] : ["A", "B", "C", "D"];
+        
+        question.options.forEach((opt, idx) => {
+            let isSelected = (selectedDisplay === opt);
+            let extraClass = isSelected ? "selected" : "";
+            let disabledAttr = isAnswered ? 'style="pointer-events: none; opacity:0.7;"' : "";
+            let correctHighlight = "";
+            
+            if (isAnswered) {
+                if (opt === question.correctAnswerText) {
+                    correctHighlight = 'style="background: #2b6e3e60; border-left: 4px solid #2ecc71;"';
+                } else if (isSelected && opt !== question.correctAnswerText) {
+                    correctHighlight = 'style="background: #b13e4e60; border-left: 4px solid #e74c3c;"';
+                }
+            }
+            
+            optionsHtml += `
+                <div class="opt ${extraClass}" data-opt-value="${escapeHtml(opt)}" ${disabledAttr} ${correctHighlight}>
+                    <span class="opt-prefix">${prefixes[idx]}</span>
+                    <span class="opt-text">${escapeHtml(opt)}</span>
+                </div>
+            `;
+        });
+        
+        let feedbackHtml = "";
+        if (isAnswered) {
+            const isCorrect = (storedAnswer === question.correctAnswerText);
+            feedbackHtml = `<div class="feedback ${isCorrect ? 'correct' : 'wrong'}">
+                ${isCorrect ? '✅ Correct! ' + question.explanation : '❌ Wrong! Correct: ' + question.correctAnswerText + '. ' + question.explanation}
+            </div>`;
+        } else {
+            feedbackHtml = `<div class="feedback">✨ Select your answer and click "Submit Answer" ✨</div>`;
+        }
+        
+        const score = computeScore();
+        const allAnswered = userAnswers.every(a => a !== null);
+        const nextBtnText = (currentIndex === currentQuiz.length - 1 && allAnswered) ? "🏁 Finish Quiz" : "Next ➡";
+        
+        rootEl.innerHTML = `
+            <div class="glass-card">
+                <div class="quiz-header">
+                    <div class="topic-badge">📚 ${escapeHtml(quizTopic)} • Question ${currentIndex+1}/${currentQuiz.length}</div>
+                    <div class="score-area">⭐ Score: ${score}/${currentQuiz.length}</div>
+                </div>
+                <div class="question-card">
+                    <div class="question-text">${escapeHtml(question.text)}</div>
+                </div>
+                <div class="options-area" id="optionsContainer">
+                    ${optionsHtml}
+                </div>
+                ${feedbackHtml}
+                <div class="action-buttons">
+                    <button id="resetQuizBtn" class="secondary-btn">🔄 New Topic</button>
+                    <button id="submitBtn" class="primary-btn" ${isAnswered ? 'disabled' : ''}>✓ Submit</button>
+                    <button id="nextBtn" class="primary-btn" ${(!isAnswered && !allAnswered) ? 'disabled' : ''}>${nextBtnText}</button>
+                </div>
+            </div>
+        `;
+        
+        if (!isAnswered) {
+            document.querySelectorAll('.opt').forEach(div => {
+                div.addEventListener('click', () => {
+                    if (answerSubmitted[currentIndex]) return;
+                    selectedTempAnswer = div.dataset.optValue;
+                    renderQuizInterface();
+                });
+            });
+        }
+        
+        document.getElementById('submitBtn')?.addEventListener('click', submitCurrentAnswer);
+        document.getElementById('nextBtn')?.addEventListener('click', handleNextOrFinish);
+        document.getElementById('resetQuizBtn')?.addEventListener('click', () => fullReset());
+    }
+    
+    function submitCurrentAnswer() {
+        if (!quizActive || quizCompletedFlag || answerSubmitted[currentIndex]) return;
+        if (!selectedTempAnswer) {
+            showInlineToast("⚠️ Please select an option first!");
+            return;
+        }
+        
+        userAnswers[currentIndex] = selectedTempAnswer;
+        answerSubmitted[currentIndex] = true;
+        renderQuizInterface();
+    }
+    
+    function handleNextOrFinish() {
+        if (!quizActive || quizCompletedFlag) return;
+        if (!answerSubmitted[currentIndex]) {
+            showInlineToast("📌 Please submit your answer first!");
+            return;
+        }
+        
+        if (currentIndex === currentQuiz.length - 1) {
+            finishQuiz();
+            return;
+        }
+        
+        currentIndex++;
+        selectedTempAnswer = userAnswers[currentIndex];
+        if (userAnswers[currentIndex] !== null) {
+            answerSubmitted[currentIndex] = true;
+            selectedTempAnswer = userAnswers[currentIndex];
+        } else {
+            answerSubmitted[currentIndex] = false;
+            selectedTempAnswer = null;
+        }
+        renderQuizInterface();
+    }
+    
+    function finishQuiz() {
+        quizCompletedFlag = true;
+        const totalScore = computeScore();
+        const totalQ = currentQuiz.length;
+        
+        let message = "";
+        if (totalScore === totalQ) message = "🏆 PERFECT! You're an expert! 🏆";
+        else if (totalScore >= totalQ-1) message = "🎉 Excellent! Almost perfect! 🎉";
+        else if (totalScore >= totalQ/2) message = "👍 Good effort! Keep learning! 👍";
+        else message = "📚 Keep exploring! Generate another quiz! 📚";
+        
+        let summaryHtml = `<div class="summary-grid">`;
+        currentQuiz.forEach((q, idx) => {
+            const userAns = userAnswers[idx] || "Not answered";
+            const isCorrect = (userAns === q.correctAnswerText);
+            summaryHtml += `
+                <div class="summary-item" style="border-left-color: ${isCorrect ? '#2ecc71' : '#e67e22'};">
+                    <strong>Q${idx+1} (${q.type === "truefalse" ? "T/F" : "MCQ"}):</strong> ${escapeHtml(q.text)}<br>
+                    <span>🧑‍🎤 Your answer: ${escapeHtml(userAns)}</span><br>
+                    <span>✅ Correct: ${escapeHtml(q.correctAnswerText)}</span><br>
+                    <span style="font-size:0.75rem;">💡 ${escapeHtml(q.explanation)}</span>
+                </div>
+            `;
+        });
+        summaryHtml += `</div>`;
+        
+        rootEl.innerHTML = `
+            <div class="glass-card result-box">
+                <div class="quiz-header" style="border-bottom: none;">
+                    <span class="topic-badge">📊 Quiz Results: ${escapeHtml(quizTopic)}</span>
+                    <span class="score-area">Final Score</span>
+                </div>
+                <div class="final-score">${totalScore} / ${totalQ}</div>
+                <div style="color:#ffd89a; margin: 0.5rem 0 1rem 0; font-size:1.1rem;">${message}</div>
+                ${summaryHtml}
+                <button id="newQuizBtn" class="primary-btn" style="margin-top:1rem; padding:0.8rem 2rem;">✨ Create New Quiz ✨</button>
+            </div>
+        `;
+        
+        document.getElementById('newQuizBtn')?.addEventListener('click', fullReset);
+    }
+    
+    function showInlineToast(msg) {
+        const feedback = document.querySelector('.feedback');
+        if (feedback && !quizCompletedFlag) {
+            const original = feedback.innerHTML;
+            feedback.innerHTML = `<span>⚠️ ${msg}</span>`;
+            feedback.style.background = "#4a3a2acc";
+            setTimeout(() => {
+                if (feedback && !quizCompletedFlag && document.querySelector('.feedback')) {
+                    if (!answerSubmitted[currentIndex]) feedback.innerHTML = original;
+                }
+            }, 1200);
+        }
+    }
+    
+    function fullReset() {
+        quizActive = false;
+        quizCompletedFlag = false;
+        currentQuiz = [];
+        renderSetupScreen();
+    }
+    
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        rootEl = document.getElementById('appRoot');
+        if (rootEl) renderSetupScreen();
+    });
+</script>
+</body>
+</html>
